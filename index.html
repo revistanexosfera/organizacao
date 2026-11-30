@@ -1,0 +1,2718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revista Nexosfera — Sistema de Gestão Editorial (UESPI)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-dark: #162B45;
+      --navy-mid: #1E3A5F;
+      --blue-inst: #1D4ED8;
+      --blue-sky: #2B90D9;
+      --cyan-soft: #38BDF8;
+      --gold-dot: #D4A359;
+      --bg-page: #FFFFFF;
+      --bg-card: #F8FAFC;
+      --border: #E2E8F0;
+      --text-title: #1E293B;
+      --text-body: #475569;
+      --text-muted: #64748B;
+      --success: #0F766E;
+      --success-bg: #F0FDFA;
+      --warning: #B45309;
+      --warning-bg: #FFFBEB;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --radius: 10px;
+      --shadow: 0 4px 18px rgba(22, 43, 69, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== BANNER / CABEÇALHO (espelhando revistanexosfera.com.br) ===== */
+    .hero-banner {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(22, 43, 69, 0.84) 0%, rgba(30, 58, 95, 0.78) 60%, rgba(22, 43, 69, 0.90) 100%),
+        url('./banner.png') center center / cover no-repeat,
+        linear-gradient(135deg, #162B45 0%, #1E3A5F 100%);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 42px 20px 36px;
+      border-bottom: 4px solid var(--cyan-soft);
+      overflow: hidden;
+    }
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.14), transparent 45%),
+                  radial-gradient(circle at 18% 75%, rgba(212, 163, 89, 0.14), transparent 40%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .hero-title {
+      font-family: 'Oswald', 'Arial Narrow', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin: 0;
+      line-height: 1.02;
+      text-transform: uppercase;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+    .hero-subtitle {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1rem, 2.3vw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      margin: 6px 0 10px;
+      text-transform: uppercase;
+      color: #F1F5F9;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+    .hero-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #E2E8F0;
+      background: rgba(15, 23, 42, 0.48);
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    /* ===== NAVEGAÇÃO DE PERFIS ISOLADOS ===== */
+    .main-nav {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+    }
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-title);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover {
+      border-color: var(--blue-sky);
+      color: var(--blue-inst);
+      background: #EFF6FF;
+    }
+    .nav-btn.active {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border-color: var(--navy-dark);
+      box-shadow: 0 3px 10px rgba(22, 43, 69, 0.22);
+    }
+    .nav-badge {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--navy-dark);
+      font-weight: 700;
+    }
+    .nav-btn.active .nav-badge {
+      background: rgba(56, 189, 248, 0.28);
+      color: #E0F2FE;
+    }
+
+    /* ===== CONTAINER PRINCIPAL ===== */
+    .container {
+      max-width: 1120px;
+      margin: 28px auto 60px;
+      padding: 0 18px;
+    }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card-white {
+      background: #FFFFFF;
+    }
+    h2 {
+      color: var(--text-title);
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+    h3 {
+      color: var(--text-title);
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+    .section-desc {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* ===== SUB-ABAS ===== */
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .subtab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-body);
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .subtab-btn.active {
+      background: var(--blue-inst);
+      color: #FFFFFF;
+      border-color: var(--blue-inst);
+    }
+    .subtab-panel { display: none; }
+    .subtab-panel.active { display: block; }
+
+    /* ===== ALERTAS E BOXES ===== */
+    .alert {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      border-left: 4px solid var(--blue-inst);
+      background: #EFF6FF;
+      color: #1E3A8A;
+    }
+    .alert-warning {
+      background: var(--warning-bg);
+      border-left-color: #D97706;
+      color: #78350F;
+    }
+    .alert-danger {
+      background: var(--danger-bg);
+      border-left-color: var(--danger);
+      color: #7F1D1D;
+    }
+    .alert-success {
+      background: var(--success-bg);
+      border-left-color: var(--success);
+      color: #115E59;
+    }
+
+    /* ===== FORMULÁRIOS ===== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .col-span-2 { grid-column: span 2; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-grid .field, .form-grid-3 .field { margin-bottom: 0; }
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-title);
+    }
+    .req { color: var(--danger); }
+    input[type="text"], input[type="email"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--text-title);
+      background: #FFFFFF;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--blue-sky);
+      box-shadow: 0 0 0 3px rgba(43, 144, 217, 0.16);
+    }
+    textarea { resize: vertical; min-height: 92px; }
+    input[type="file"] {
+      padding: 10px;
+      border: 2px dashed #94A3B8;
+      border-radius: 8px;
+      background: #FFFFFF;
+      cursor: pointer;
+    }
+    .word-counter {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+    .word-counter.over { color: var(--danger); font-weight: 700; }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.89rem;
+      color: var(--text-title);
+      cursor: pointer;
+    }
+    .checkbox-item input { margin-top: 4px; width: 17px; height: 17px; flex-shrink: 0; }
+
+    /* ===== AUTORES DINÂMICOS ===== */
+    .author-row {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .author-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--navy-dark);
+    }
+
+    /* ===== BOTÕES ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 7px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--blue-inst); color: #FFFFFF; }
+    .btn-primary:hover:not(:disabled) { background: #1E40AF; }
+    .btn-navy { background: var(--navy-dark); color: #FFFFFF; }
+    .btn-navy:hover:not(:disabled) { background: #0F172A; }
+    .btn-success { background: var(--success); color: #FFFFFF; }
+    .btn-success:hover:not(:disabled) { background: #115E59; }
+    .btn-danger { background: var(--danger); color: #FFFFFF; }
+    .btn-danger:hover:not(:disabled) { background: #B91C1C; }
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-title);
+      border: 1px solid #CBD5E1;
+    }
+    .btn-outline:hover:not(:disabled) { background: #F1F5F9; border-color: #94A3B8; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    /* ===== DIRETRIZES (ACCORDION) ===== */
+    details.guidelines {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+    details.guidelines summary {
+      font-weight: 700;
+      color: var(--navy-dark);
+      cursor: pointer;
+      font-size: 0.98rem;
+    }
+    .guidelines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+      font-size: 0.87rem;
+    }
+    .guidelines-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 12px;
+    }
+    .guidelines-box strong { color: var(--navy-dark); display: block; margin-bottom: 4px; }
+
+    /* ===== BADGES DE STATUS ===== */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-triagem { background: #E0F2FE; color: #0369A1; }
+    .b-avaliacao { background: #EDE9FE; color: #5B21B6; }
+    .b-ressalvas { background: #FEF3C7; color: #B45309; }
+    .b-corrigida { background: #CFFAFE; color: #0E7490; }
+    .b-aprovado { background: #DCFCE7; color: #15803D; }
+    .b-rejeitado { background: #FEE2E2; color: #B91C1C; }
+    .b-pendente { background: #FEF9C3; color: #A16207; }
+    .b-inativo { background: #E2E8F0; color: #475569; }
+
+    /* ===== CARDS DE SUBMISSÃO NO PAINEL DO EDITOR ===== */
+    .sub-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .sub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .sub-meta { font-size: 0.86rem; color: var(--text-muted); }
+    .sub-panel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+    .review-pill {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    /* ===== TABELA PARECERISTAS ===== */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: #FFFFFF;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ===== SELETOR MULTI-ÁREAS PARA PARECERISTA ===== */
+    .areas-checklist {
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 12px;
+      background: #FFFFFF;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 6px 12px;
+    }
+    .areas-checklist label {
+      font-weight: 400;
+      font-size: 0.83rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    /* ===== OVERLAY DE CARREGAMENTO (ANTI-DUPLICIDADE) ===== */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+    .loading-overlay.show { display: flex; }
+    .loading-box {
+      background: #FFFFFF;
+      padding: 28px 34px;
+      border-radius: 12px;
+      text-align: center;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .spinner {
+      width: 46px;
+      height: 46px;
+      border: 5px solid #E2E8F0;
+      border-top-color: var(--blue-inst);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== MODAL DE DOCUMENTO OFICIAL (DECLARAÇÃO / CARTA DE ACEITE) ===== */
+    .doc-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 24px 14px;
+      z-index: 9000;
+    }
+    .doc-modal.show { display: flex; }
+    .doc-modal-content {
+      width: 100%;
+      max-width: 820px;
+    }
+    .doc-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 10px 10px 0 0;
+      flex-wrap: wrap;
+    }
+    .printable-sheet {
+      background: #FFFFFF;
+      color: #0F172A;
+      padding: 44px 48px;
+      border-radius: 0 0 10px 10px;
+      border: 1px solid #CBD5E1;
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.75;
+    }
+    .sheet-header {
+      text-align: center;
+      border-bottom: 3px double var(--navy-dark);
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+    .sheet-inst {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #334155;
+      text-transform: uppercase;
+    }
+    .sheet-journal {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      letter-spacing: 2px;
+      margin: 4px 0 2px;
+    }
+    .sheet-sub {
+      font-size: 0.88rem;
+      color: #475569;
+      font-weight: 600;
+    }
+    .sheet-doc-title {
+      text-align: center;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--navy-dark);
+      margin: 26px 0 24px;
+    }
+    .sheet-body {
+      text-align: justify;
+      font-size: 1.06rem;
+      margin-bottom: 26px;
+    }
+    .sheet-date {
+      text-align: right;
+      font-size: 1rem;
+      margin: 28px 0 36px;
+    }
+    .sheet-signature {
+      text-align: center;
+      margin: 20px auto 34px;
+      max-width: 380px;
+    }
+    .sheet-sig-img {
+      max-height: 76px;
+      max-width: 260px;
+      display: block;
+      margin: 0 auto -8px;
+      mix-blend-mode: multiply;
+    }
+    .sheet-sig-line {
+      border-top: 1px solid #0F172A;
+      padding-top: 8px;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    .sheet-footer {
+      border-top: 1px solid #CBD5E1;
+      padding-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 0.78rem;
+      color: #334155;
+    }
+    .sheet-qr {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      border: 1px solid #CBD5E1;
+      padding: 4px;
+      background: #FFFFFF;
+    }
+    .sheet-qr svg { width: 100%; height: 100%; display: block; }
+
+    /* ===== RODAPÉ ===== */
+    footer.site-footer {
+      background: var(--navy-dark);
+      color: #CBD5E1;
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 0.85rem;
+      border-top: 4px solid var(--blue-sky);
+    }
+    footer.site-footer a {
+      color: var(--cyan-soft);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer.site-footer a:hover { text-decoration: underline; }
+
+    /* ===== RESPONSIVIDADE ===== */
+    @media (max-width: 768px) {
+      .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+      .col-span-2 { grid-column: span 1; }
+      .printable-sheet { padding: 24px 20px; }
+      .sheet-footer { flex-direction: column; text-align: center; }
+    }
+
+    /* ===== REGRAS ESPECÍFICAS DE IMPRESSÃO A4 (SALVAR EM PDF LIMPO) ===== */
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      #doc-modal, #doc-modal * { visibility: visible !important; }
+      header.hero-banner,
+      nav.main-nav,
+      main.container,
+      footer.site-footer,
+      .doc-toolbar,
+      .loading-overlay,
+      .no-print {
+        display: none !important;
+      }
+      #doc-modal {
+        position: static !important;
+        inset: auto !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      .doc-modal-content {
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+      .printable-sheet {
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== CABEÇALHO OFICIAL ===== -->
+  <header class="hero-banner">
+    <div class="hero-inner">
+      <h1 class="hero-title">NEXOSFERA</h1>
+      <div class="hero-subtitle">Natureza, Economia e Sociedade em debate</div>
+      <div class="hero-meta">
+        <span>ISSN: 3086-4534</span>
+        <span>•</span>
+        <span>Universidade Estadual do Piauí – UESPI</span>
+        <span>•</span>
+        <span>Fluxo Contínuo</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== NAVEGAÇÃO COM SEPARAÇÃO CLARA DE PERFIS ===== -->
+  <nav class="main-nav" aria-label="Perfis de acesso">
+    <div class="nav-container">
+      <button class="nav-btn active" data-tab="autor" onclick="trocarAba('autor')">
+        📝 Área do Autor <span class="nav-badge">Aberto</span>
+      </button>
+      <button class="nav-btn" data-tab="parecerista" onclick="trocarAba('parecerista')">
+        🔍 Área do Parecerista <span class="nav-badge">Protocolo</span>
+      </button>
+      <button class="nav-btn" data-tab="editor" onclick="trocarAba('editor')">
+        🔐 Painel do Editor-Chefe <span class="nav-badge">Restrito</span>
+      </button>
+      <button class="nav-btn" data-tab="validar" onclick="trocarAba('validar')">
+        ✅ Validar Documento
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+  <main class="container">
+
+    <!-- AVISO DE CONFIGURAÇÃO (SOME AUTOMATICAMENTE APÓS COLAR A URL DO APPS SCRIPT) -->
+    <div id="aviso-api" class="alert alert-danger" style="display:none;">
+      <strong>Configuração pendente:</strong> Abra o arquivo <code>index.html</code> e substitua <code>COLE_AQUI_A_URL_DO_WEB_APP_APPS_SCRIPT</code> pela URL gerada na implantação do seu Google Apps Script.
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- 1. ÁREA DO AUTOR                                                 -->
+    <!-- ================================================================ -->
+    <section id="tab-autor" class="tab-section active">
+      <div class="subtabs">
+        <button class="subtab-btn active" data-subtab="nova-submissao" onclick="trocarSubAbaAutor('nova-submissao')">Nova Submissão</button>
+        <button class="subtab-btn" data-subtab="reenvio-corrigida" onclick="trocarSubAbaAutor('reenvio-corrigida')">Enviar Versão Corrigida</button>
+      </div>
+
+      <!-- SUB-ABA 1A: NOVA SUBMISSÃO -->
+      <div id="autor-nova-submissao" class="subtab-panel active">
+        <details class="guidelines" open>
+          <summary>📌 Diretrizes para Autores — Resumo Obrigatório (clique para recolher/expandir)</summary>
+          <div class="guidelines-grid">
+            <div class="guidelines-box">
+              <strong>Originalidade, Idiomas e Autoria</strong>
+              Manuscritos inéditos em Português, Inglês ou Espanhol, não submetidos a outro periódico. Máximo de <strong>5 autores</strong>. Licença CC-BY 4.0.
+            </div>
+            <div class="guidelines-box">
+              <strong>Seções e Extensão</strong>
+              Artigos: 15 a 25 páginas • Notas Técnicas: até 15 páginas • Ensaios/Resenhas: até 10 páginas • Dossiês Temáticos: pré-aprovados (até 5 artigos + introdução).
+            </div>
+            <div class="guidelines-box">
+              <strong>Formatação e Referências</strong>
+              A4, margens 2,5 cm, Times New Roman 12 pt, espaçamento 1,5, sem numeração de página. Citações e Referências conforme <strong>ABNT NBR 6023</strong>. Resumos (máx. 150 palavras) no idioma do texto + inglês.
+            </div>
+            <div class="guidelines-box">
+              <strong>Arquivo e Proibição de IA</strong>
+              Envio em <code>.docx</code>, <code>.odt</code> ou <code>.rtf</code> (máx. 10 MB). A diagramação final é feita pela revista. <strong>É estritamente vedado o uso de Inteligência Artificial</strong> na geração de qualquer parte do texto.
+            </div>
+          </div>
+        </details>
+
+        <div class="alert alert-warning">
+          <strong>⚠️ Atenção à Avaliação Duplo-Cega:</strong> O manuscrito anexado <strong>NÃO pode conter nomes, afiliações ou agradecimentos que identifiquem os autores</strong> (use "Autor, ano" nas autocitações). Antes de enviar, <strong>remova também o nome de "Autor" nas Propriedades do arquivo</strong> no Word (<em>Arquivo &gt; Informações &gt; Inspecionar Documento / Propriedades</em>) ou LibreOffice (<em>Arquivo &gt; Propriedades &gt; Redefinir propriedades</em>). Submissões fora das normas ou identificadas serão recusadas na triagem.
+        </div>
+
+        <div class="card">
+          <h2>Submeter Novo Manuscrito</h2>
+          <p class="section-desc">Preencha todos os metadados abaixo. Não é necessário possuir conta Google para enviar o arquivo.</p>
+
+          <form id="form-submissao" onsubmit="enviarSubmissao(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label>Seção do Periódico <span class="req">*</span></label>
+                <select id="sub-secao" required>
+                  <option value="">Selecione a seção...</option>
+                  <option value="Artigos">Artigos (15 a 25 páginas)</option>
+                  <option value="Notas Técnicas">Notas Técnicas (até 15 páginas)</option>
+                  <option value="Ensaios/Resenhas">Ensaios/Resenhas (até 10 páginas)</option>
+                  <option value="Dossiês Temáticos">Dossiês Temáticos (pré-aprovados)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Idioma do Manuscrito <span class="req">*</span></label>
+                <select id="sub-idioma" required>
+                  <option value="Português">Português</option>
+                  <option value="Inglês">Inglês</option>
+                  <option value="Espanhol">Espanhol</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Área Temática Principal <span class="req">*</span></label>
+                <select id="sub-area" required onchange="toggleAreaOutro()">
+                  <!-- Populado via JS com todos os cursos da UESPI + Multidisciplinar + Outros -->
+                </select>
+              </div>
+
+              <div class="field" id="wrap-area-outro" style="display:none;">
+                <label>Especifique a Área Temática <span class="req">*</span></label>
+                <input type="text" id="sub-area-outro" placeholder="Ex.: Geoprocessamento, Agroecologia...">
+              </div>
+
+              <div class="field col-span-2">
+                <label>Título do Manuscrito (caixa alta apenas na 1ª palavra e nomes próprios) <span class="req">*</span></label>
+                <input type="text" id="sub-titulo" required placeholder="Digite o título completo do trabalho">
+              </div>
+
+              <div class="field col-span-2">
+                <label>Resumo no Idioma do Texto (máximo de 150 palavras) <span class="req">*</span></label>
+                <textarea id="sub-resumo1" required oninput="atualizarContadorPalavras('sub-resumo1', 'cnt-resumo1', 150)" placeholder="Insira o resumo principal..."></textarea>
+                <div id="cnt-resumo1" class="word-counter">0 / 150 palavras</div>
+              </div>
+
+              <div class="field col-span-2">
+                <label>Abstract — Resumo em Inglês (máximo de 150 palavras) <span class="req">*</span></label>
+                <textarea id="sub-resumo2" required oninput="atualizarContadorPalavras('sub-resumo2', 'cnt-resumo2', 150)" placeholder="Insert the English abstract..."></textarea>
+                <div id="cnt-resumo2" class="word-counter">0 / 150 palavras</div>
+              </div>
+
+              <div class="field col-span-2">
+                <label>Terceiro Resumo em Outro Idioma (Opcional — máx. 150 palavras)</label>
+                <textarea id="sub-resumo3" oninput="atualizarContadorPalavras('sub-resumo3', 'cnt-resumo3', 150)" placeholder="Opcional (ex.: Resumen em espanhol)..."></textarea>
+                <div id="cnt-resumo3" class="word-counter">0 / 150 palavras</div>
+              </div>
+
+              <div class="field">
+                <label>Palavras-chave (separadas por ponto e vírgula) <span class="req">*</span></label>
+                <input type="text" id="sub-palavras" required placeholder="Ex.: Conflitos Socioambientais; Território; Geografia">
+              </div>
+
+              <div class="field">
+                <label>Agência de Fomento (opcional)</label>
+                <input type="text" id="sub-fomento" placeholder="Ex.: CNPq, CAPES, FAPEPI ou Não se aplica">
+              </div>
+            </div>
+
+            <hr style="border:none;border-top:1px solid var(--border);margin:22px 0;">
+
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+              <div>
+                <h3 style="margin:0;">Autores (máximo de 5)</h3>
+                <span class="sub-meta">O 1º autor será registrado como autor correspondente para receber as comunicações.</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-add-autor" onclick="adicionarCampoAutor()">+ Adicionar Coautor</button>
+            </div>
+            <div id="lista-autores"></div>
+
+            <hr style="border:none;border-top:1px solid var(--border);margin:22px 0;">
+
+            <div class="field">
+              <label>Arquivo do Manuscrito Anonimizado (.docx, .odt ou .rtf — máx. 10 MB) <span class="req">*</span></label>
+              <input type="file" id="sub-arquivo" accept=".docx,.odt,.rtf" required>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="checkbox-item">
+                <input type="checkbox" id="chk-orig" required>
+                <span>Declaro que o manuscrito é <strong>original e inédito</strong>, não estando submetido simultaneamente a nenhum outro periódico, e concordo com a licença <strong>CC-BY 4.0</strong>.</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" id="chk-cego" required>
+                <span>Confirmo que o arquivo está <strong>totalmente anonimizado</strong> para avaliação duplo-cega, inclusive com o campo "Autor" removido das <strong>Propriedades do arquivo</strong>.</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" id="chk-ia" required>
+                <span>Declaro que <strong>NÃO foram utilizadas ferramentas de Inteligência Artificial</strong> na geração de qualquer parte do conteúdo deste manuscrito, conforme norma editorial da Revista Nexosfera.</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" id="chk-priv" required>
+                <span>Concordo com a Política de Privacidade (dados utilizados exclusivamente para os processos editoriais) e estou ciente de que submissões fora das diretrizes serão recusadas na triagem.</span>
+              </label>
+            </div>
+
+            <div id="msg-submissao"></div>
+
+            <button type="submit" id="btn-enviar-sub" class="btn btn-primary" style="width:100%;padding:13px;font-size:1rem;">
+              Enviar Submissão para a Revista Nexosfera
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- SUB-ABA 1B: ENVIAR VERSÃO CORRIGIDA -->
+      <div id="autor-reenvio-corrigida" class="subtab-panel">
+        <div class="card">
+          <h2>Enviar Versão Corrigida (Aprovado com Ressalvas)</h2>
+          <p class="section-desc">Utilize o código de protocolo da sua submissão e o e-mail do autor correspondente para anexar o manuscrito revisado dentro do prazo de 10 dias.</p>
+
+          <form id="form-verificar-reenvio" onsubmit="verificarReenvio(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label>Protocolo da Submissão <span class="req">*</span></label>
+                <input type="text" id="reenv-protocolo" required placeholder="Ex.: NX-2026-ABC12">
+              </div>
+              <div class="field">
+                <label>E-mail do Autor Correspondente <span class="req">*</span></label>
+                <input type="email" id="reenv-email" required placeholder="autor@instituicao.edu.br">
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              <button type="submit" class="btn btn-navy">Verificar Protocolo e Liberar Envio</button>
+            </div>
+          </form>
+
+          <div id="msg-reenvio" style="margin-top:14px;"></div>
+
+          <form id="form-enviar-corrigida" style="display:none;margin-top:20px;border-top:1px solid var(--border);padding-top:18px;" onsubmit="enviarVersaoCorrigida(event)">
+            <div class="alert alert-success" id="info-reenvio-trabalho"></div>
+            <div class="field">
+              <label>Nota / Carta de Alterações Realizadas</label>
+              <textarea id="reenv-nota" placeholder="Descreva brevemente como foram atendidas as recomendações dos pareceristas..."></textarea>
+            </div>
+            <div class="field">
+              <label>Arquivo do Manuscrito Corrigido (.docx, .odt ou .rtf — máx. 10 MB) <span class="req">*</span></label>
+              <input type="file" id="reenv-arquivo" accept=".docx,.odt,.rtf" required>
+            </div>
+            <div class="checkbox-group">
+              <label class="checkbox-item">
+                <input type="checkbox" id="chk-reenv-ia" required>
+                <span>Confirmo que as correções foram realizadas exclusivamente pelos autores, sem utilização de Inteligência Artificial.</span>
+              </label>
+            </div>
+            <button type="submit" id="btn-enviar-corrigida" class="btn btn-success">Enviar Versão Corrigida</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 2. ÁREA DO PARECERISTA (BLOQUEADA POR PROTOCOLO + E-MAIL)        -->
+    <!-- ================================================================ -->
+    <section id="tab-parecerista" class="tab-section">
+      <div class="card">
+        <h2>Área Exclusiva do Parecerista (Avaliação Duplo-Cega)</h2>
+        <p class="section-desc">Informe o Código de Protocolo recebido no convite e o seu e-mail cadastrado para liberar o manuscrito anonimizado e emitir o parecer.</p>
+
+        <form id="form-login-parecerista" onsubmit="validarAcessoParecerista(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label>Código de Protocolo da Avaliação <span class="req">*</span></label>
+              <input type="text" id="par-protocolo" required placeholder="Ex.: AV-2026-XXXXXX">
+            </div>
+            <div class="field">
+              <label>Seu E-mail Cadastrado <span class="req">*</span></label>
+              <input type="email" id="par-email" required placeholder="professor@instituicao.edu.br">
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="submit" class="btn btn-navy">Validar Acesso</button>
+          </div>
+        </form>
+
+        <div id="msg-parecerista" style="margin-top:14px;"></div>
+
+        <!-- ÁREA LIBERADA APÓS VALIDAÇÃO -->
+        <div id="painel-avaliacao-liberado" style="display:none;margin-top:22px;border-top:2px solid var(--border);padding-top:20px;">
+          <div class="card card-white" style="margin-bottom:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+              <div>
+                <span class="badge b-avaliacao" id="av-secao-area"></span>
+                <h3 id="av-titulo" style="margin-top:8px;"></h3>
+                <div class="sub-meta">Parecerista: <strong id="av-nome-par"></strong> • Prazo de entrega: <strong id="av-prazo"></strong></div>
+              </div>
+              <a id="av-link-arquivo" href="#" target="_blank" rel="noopener" class="btn btn-primary">📄 Baixar/Abrir Manuscrito Anonimizado</a>
+            </div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:0.9rem;">
+              <strong>Resumo do Trabalho:</strong>
+              <p id="av-resumo" style="margin:6px 0 0;white-space:pre-line;"></p>
+            </div>
+          </div>
+
+          <!-- BLOCO SE JÁ CONCLUÍDO OU RECUSADO -->
+          <div id="av-bloco-ja-respondido" style="display:none;"></div>
+
+          <!-- FORMULÁRIO DE AVALIAÇÃO + BOTÃO RECUSAR CONVITE -->
+          <div id="av-bloco-formulario">
+            <div style="display:flex;justify-content:flex-end;margin-bottom:14px;">
+              <button type="button" class="btn btn-outline btn-sm" style="color:var(--danger);border-color:#FCA5A5;" onclick="toggleBoxRecusa()">
+                ✖ Não posso avaliar neste momento (Recusar convite)
+              </button>
+            </div>
+
+            <div id="box-recusa-convite" class="alert alert-danger" style="display:none;">
+              <strong>Recusar convite de avaliação:</strong> Caso não tenha disponibilidade agora, informe brevemente o motivo abaixo para que possamos acionar rapidamente outro avaliador do rodízio.
+              <div class="field" style="margin-top:10px;">
+                <input type="text" id="recusa-motivo" placeholder="Ex.: Sobrecarga de atividades no semestre / fora da minha especialidade atual">
+              </div>
+              <div class="btn-row" style="margin-top:10px;">
+                <button type="button" class="btn btn-danger btn-sm" onclick="confirmarRecusaConvite()">Confirmar Recusa do Convite</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="toggleBoxRecusa()">Cancelar</button>
+              </div>
+            </div>
+
+            <form id="form-submeter-parecer" onsubmit="submeterParecer(event)">
+              <h3>Quadro Rápido de Critérios Objetivos</h3>
+              <div class="form-grid" style="margin-bottom:18px;">
+                <div class="field">
+                  <label>1. Originalidade e Relevância <span class="req">*</span></label>
+                  <select id="crit-orig" required>
+                    <option value="">Selecione...</option>
+                    <option value="Excelente">Excelente</option>
+                    <option value="Bom">Bom</option>
+                    <option value="Regular">Regular</option>
+                    <option value="Insatisfatório">Insatisfatório</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>2. Rigor Metodológico <span class="req">*</span></label>
+                  <select id="crit-metod" required>
+                    <option value="">Selecione...</option>
+                    <option value="Excelente">Excelente</option>
+                    <option value="Bom">Bom</option>
+                    <option value="Regular">Regular</option>
+                    <option value="Insatisfatório">Insatisfatório</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>3. Clareza e Redação Científica <span class="req">*</span></label>
+                  <select id="crit-clareza" required>
+                    <option value="">Selecione...</option>
+                    <option value="Excelente">Excelente</option>
+                    <option value="Bom">Bom</option>
+                    <option value="Regular">Regular</option>
+                    <option value="Insatisfatório">Insatisfatório</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>4. Adequação às Normas e ABNT <span class="req">*</span></label>
+                  <select id="crit-normas" required>
+                    <option value="">Selecione...</option>
+                    <option value="Excelente">Excelente</option>
+                    <option value="Bom">Bom</option>
+                    <option value="Regular">Regular</option>
+                    <option value="Insatisfatório">Insatisfatório</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Veredito / Recomendação Final <span class="req">*</span></label>
+                <select id="av-veredito" required>
+                  <option value="">Selecione o veredito...</option>
+                  <option value="Aprovado">Aprovado (sem necessidade de alterações substanciais)</option>
+                  <option value="Aprovado com ressalvas">Aprovado com ressalvas (prazo de 10 dias para correção pelos autores)</option>
+                  <option value="Rejeitado">Rejeitado</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Parecer Técnico Detalhado (será enviado anonimizado aos autores) <span class="req">*</span></label>
+                <textarea id="av-parecer-texto" rows="7" required placeholder="Redija seu parecer construtivo apontando pontos fortes, fragilidades e sugestões de melhoria..."></textarea>
+              </div>
+
+              <div class="field">
+                <label>Arquivo do Manuscrito Corrigido / Comentado (Opcional — .docx, .odt, .rtf ou .pdf, máx. 10 MB)</label>
+                <input type="file" id="av-arquivo" accept=".docx,.odt,.rtf,.pdf">
+                <span class="sub-meta">Atenção: remova seu nome das propriedades/comentários do documento para preservar a avaliação duplo-cega.</span>
+              </div>
+
+              <div class="checkbox-group">
+                <label class="checkbox-item">
+                  <input type="checkbox" id="chk-av-ia" required>
+                  <span>Declaro que realizei esta avaliação de forma <strong>estritamente manual</strong>, sem o uso de ferramentas automáticas de Inteligência Artificial, assegurando a integridade científica da Revista Nexosfera.</span>
+                </label>
+              </div>
+
+              <button type="submit" id="btn-enviar-parecer" class="btn btn-success" style="width:100%;padding:13px;font-size:1rem;">
+                Enviar Parecer e Emitir Declaração Oficial
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 3. PAINEL DO EDITOR-CHEFE (RESTRITO POR PIN VALIDADO NO SERVIDOR)-->
+    <!-- ================================================================ -->
+    <section id="tab-editor" class="tab-section">
+      <!-- LOGIN DO EDITOR -->
+      <div id="editor-login-card" class="card" style="max-width:520px;margin:20px auto;">
+        <h2>🔐 Acesso Restrito — Editor-Chefe</h2>
+        <p class="section-desc">A senha/PIN é verificada diretamente no servidor do Google Apps Script e nunca fica exposta no código desta página.</p>
+        <form onsubmit="fazerLoginEditor(event)">
+          <div class="field">
+            <label>Senha / PIN do Editor-Chefe</label>
+            <input type="password" id="editor-pin-input" required placeholder="Digite sua senha de gestão">
+          </div>
+          <div id="msg-editor-login" style="margin-bottom:12px;"></div>
+          <button type="submit" class="btn btn-navy" style="width:100%;">Entrar no Painel Editorial</button>
+        </form>
+      </div>
+
+      <!-- DASHBOARD AUTENTICADO DO EDITOR -->
+      <div id="editor-dashboard" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0;">Painel de Gestão Editorial — Nexosfera</h2>
+            <span class="sub-meta">Prof. Dr. Daniel César Menêses de Carvalho • Editor-Chefe</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-outline btn-sm" onclick="carregarPainelEditor()">🔄 Atualizar Dados</button>
+            <button class="btn btn-outline btn-sm" onclick="sairEditor()">Sair</button>
+          </div>
+        </div>
+
+        <div class="subtabs">
+          <button class="subtab-btn active" data-esub="submissoes" onclick="trocarSubAbaEditor('submissoes')">📚 Submissões &amp; Triagem</button>
+          <button class="subtab-btn" data-esub="pareceristas" onclick="trocarSubAbaEditor('pareceristas')">👥 Gestão de Pareceristas</button>
+        </div>
+
+        <!-- SUB-ABA EDITOR 1: SUBMISSÕES & TRIAGEM -->
+        <div id="editor-sub-submissoes" class="subtab-panel active">
+          <div class="card" style="padding:16px;">
+            <div class="form-grid-3" style="align-items:end;">
+              <div class="field">
+                <label>Filtrar por Status</label>
+                <select id="filtro-status-sub" onchange="renderizarSubmissoesEditor()">
+                  <option value="TODOS">Todos os status</option>
+                  <option value="Em Triagem">Em Triagem</option>
+                  <option value="Em Avaliação">Em Avaliação</option>
+                  <option value="Aprovado com ressalvas">Aprovado com ressalvas</option>
+                  <option value="Versão Corrigida Recebida">Versão Corrigida Recebida</option>
+                  <option value="Aprovado">Aprovado</option>
+                  <option value="Rejeitado">Rejeitado</option>
+                  <option value="Rejeitado na Triagem">Rejeitado na Triagem</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Buscar (Título, Autor, Protocolo ou Área)</label>
+                <input type="text" id="busca-sub" oninput="renderizarSubmissoesEditor()" placeholder="Digite para filtrar...">
+              </div>
+              <div class="field">
+                <button type="button" class="btn btn-success" style="width:100%;" onclick="exportarRelatorioCSV()">
+                  📊 Exportar Relatório (CSV)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="lista-submissoes-editor"></div>
+        </div>
+
+        <!-- SUB-ABA EDITOR 2: GESTÃO DE PARECERISTAS -->
+        <div id="editor-sub-pareceristas" class="subtab-panel">
+          <div class="form-grid" style="margin-bottom:20px;">
+            <!-- CADASTRO INDIVIDUAL / EDIÇÃO -->
+            <div class="card" style="margin-bottom:0;">
+              <h3 id="titulo-form-par">Adicionar Novo Parecerista</h3>
+              <form id="form-parecerista-editor" onsubmit="salvarPareceristaEditor(event)">
+                <input type="hidden" id="ed-par-id">
+                <div class="field">
+                  <label>Nome Completo <span class="req">*</span></label>
+                  <input type="text" id="ed-par-nome" required placeholder="Ex.: Prof. Dr. Fulano de Tal">
+                </div>
+                <div class="field">
+                  <label>E-mail <span class="req">*</span></label>
+                  <input type="email" id="ed-par-email" required placeholder="fulano@universidade.edu.br">
+                </div>
+                <div class="field">
+                  <label>Afiliação Institucional (usada na prevenção de conflitos)</label>
+                  <input type="text" id="ed-par-afil" placeholder="Ex.: UESPI, UFPI, IFPI, UERJ...">
+                </div>
+                <div class="field">
+                  <label>Áreas Temáticas (pode marcar múltiplas áreas)</label>
+                  <div id="ed-par-areas-checklist" class="areas-checklist"></div>
+                </div>
+                <div class="btn-row" style="margin-top:12px;">
+                  <button type="submit" class="btn btn-primary">Salvar Parecerista</button>
+                  <button type="button" class="btn btn-outline" onclick="limparFormParecerista()">Limpar / Novo</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- IMPORTAÇÃO RÁPIDA EM LOTE -->
+            <div class="card" style="margin-bottom:0;">
+              <h3>Importação Rápida em Lote (Nomes e E-mails)</h3>
+              <p class="section-desc">Cole sua lista atual (um professor por linha nos formatos <code>Nome, email</code> ou <code>Nome; email</code>). Todos entrarão automaticamente com status <strong>Pendente de Área</strong> para você classificar depois.</p>
+              <div class="field">
+                <label>Lista para Importar</label>
+                <textarea id="ed-lote-texto" rows="10" placeholder="Maria Silva, maria@uespi.br&#10;João Santos; joao@ufpi.edu.br&#10;Ana Souza <ana@ifpi.edu.br>"></textarea>
+              </div>
+              <button type="button" class="btn btn-navy" onclick="importarPareceristasLote()">Importar Lista como "Pendente de Área"</button>
+              <div id="msg-lote" style="margin-top:12px;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+              <h3 style="margin:0;">Banco de Pareceristas Cadastrados</h3>
+              <div class="btn-row">
+                <select id="filtro-status-par" onchange="renderizarTabelaPareceristas()" style="width:auto;">
+                  <option value="TODOS">Todos os status</option>
+                  <option value="Ativo">Ativos</option>
+                  <option value="Pendente de Área">Pendente de Área</option>
+                  <option value="Inativo">Inativos</option>
+                </select>
+                <input type="text" id="busca-par" oninput="renderizarTabelaPareceristas()" placeholder="Buscar nome, e-mail ou área..." style="width:230px;">
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Parecerista</th>
+                    <th>Afiliação</th>
+                    <th>Áreas Temáticas</th>
+                    <th>Status</th>
+                    <th>Rodízio</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-pareceristas"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 4. VALIDADOR PÚBLICO DE DOCUMENTOS                               -->
+    <!-- ================================================================ -->
+    <section id="tab-validar" class="tab-section">
+      <div class="card" style="max-width:680px;margin:0 auto;">
+        <h2>✅ Validador Público de Autenticidade</h2>
+        <p class="section-desc">Informe o código de autenticidade presente na <strong>Declaração de Parecerista</strong> ou na <strong>Carta de Aceite</strong> emitida pela Revista Nexosfera para confirmar sua validade institucional.</p>
+
+        <form onsubmit="validarDocumentoPublico(event)">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <input type="text" id="val-codigo" required placeholder="Ex.: NX-DECL-2026-XXXXXX ou NX-ACEITE-2026-XXXXXX" style="flex:1;min-width:240px;">
+            <button type="submit" class="btn btn-primary">Verificar Autenticidade</button>
+          </div>
+        </form>
+
+        <div id="resultado-validacao" style="margin-top:20px;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== RODAPÉ COM LINK DO VALIDADOR ===== -->
+  <footer class="site-footer">
+    <div style="max-width:960px;margin:0 auto;">
+      <strong>Revista Nexosfera: Natureza, Economia e Sociedade em debate</strong> — ISSN: 3086-4534 (Fluxo Contínuo)<br>
+      Universidade Estadual do Piauí – UESPI • Rua João Cabral - Matinha, Teresina - PI, 64018-030<br>
+      <div style="margin-top:8px;">
+        <a href="https://revistanexosfera.com.br/" target="_blank" rel="noopener">Site Oficial</a> &nbsp;|&nbsp;
+        <a href="mailto:contato@revistanexosfera.com.br">contato@revistanexosfera.com.br</a> &nbsp;|&nbsp;
+        <a href="#validar" onclick="trocarAba('validar');return false;">Validar Documento Oficial</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== OVERLAY DE CARREGAMENTO (ANTI-DUPLICIDADE EM UPLOADS) ===== -->
+  <div id="loading-overlay" class="loading-overlay" role="alert" aria-busy="true">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <h3 id="loading-titulo" style="margin:0 0 6px;">Processando solicitação...</h3>
+      <p id="loading-texto" style="margin:0;font-size:0.9rem;color:var(--text-muted);">
+        Enviando arquivo para o sistema, aguarde... Não feche esta janela.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== MODAL DE DOCUMENTO OFICIAL (DECLARAÇÃO / CARTA DE ACEITE A4) ===== -->
+  <div id="doc-modal" class="doc-modal">
+    <div class="doc-modal-content">
+      <div class="doc-toolbar no-print">
+        <strong id="doc-toolbar-titulo">Documento Oficial Autenticado</strong>
+        <div class="btn-row">
+          <button type="button" class="btn btn-success btn-sm" onclick="window.print()">🖨️ Salvar em PDF / Imprimir</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="fecharModalDocumento()">Fechar</button>
+        </div>
+      </div>
+      <div id="printable-sheet" class="printable-sheet">
+        <!-- Renderizado dinamicamente com assinatura segura + QR Code 100% no navegador -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO ÚNICA NECESSÁRIA NESTE ARQUIVO:
+    // Cole abaixo a URL do Web App publicada no Google Apps Script.
+    // NUNCA coloque senha/PIN nem assinatura Base64 neste arquivo!
+    // =========================================================================
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxq9Y1sC0u-BMY-dd7UXXu1rkOPNR02hQVMNcFViLG00_HACfttP3nhjKD9zPkDSnls/exec';
+
+    // Lista oficial de Áreas Temáticas (Cursos da UESPI + Multidisciplinar + Outros)
+    const GRUPOS_AREAS = [
+      {
+        grupo: 'Licenciaturas (UESPI)',
+        itens: [
+          'Ciências Biológicas', 'Ciências Sociais', 'Computação',
+          'Educação Física (Licenciatura)', 'Filosofia', 'Física', 'Geografia',
+          'História', 'Letras – Espanhol', 'Letras – Inglês', 'Letras – Português',
+          'Matemática', 'Pedagogia', 'Química'
+        ]
+      },
+      {
+        grupo: 'Bacharelados (UESPI)',
+        itens: [
+          'Administração', 'Agronomia', 'Biblioteconomia', 'Ciência da Computação',
+          'Ciências Contábeis', 'Ciências Econômicas', 'Comunicação Social – Jornalismo',
+          'Direito', 'Educação Física (Bacharelado)', 'Enfermagem', 'Engenharia Civil',
+          'Engenharia Elétrica', 'Engenharia Mecânica', 'Fisioterapia', 'Medicina',
+          'Medicina Veterinária', 'Nutrição', 'Odontologia', 'Psicologia',
+          'Turismo', 'Zootecnia'
+        ]
+      },
+      {
+        grupo: 'Tecnólogos (UESPI)',
+        itens: [
+          'Tecnologia em Energias Renováveis',
+          'Tecnologia em Sistemas para Internet',
+          'Tecnologia em Gestão Pública'
+        ]
+      },
+      {
+        grupo: 'Outras Áreas',
+        itens: [
+          'Estudos Multidisciplinares / Interdisciplinares',
+          'Outros'
+        ]
+      }
+    ];
+
+    const TODAS_AREAS = GRUPOS_AREAS.reduce((acc, g) => acc.concat(g.itens), []);
+
+    // Estado da sessão em memória
+    let editorPinSessao = '';
+    let dadosEditorCache = { submissoes: [], pareceristas: [] };
+    let avaliacaoAtual = null;
+    let reenvioAtual = null;
+
+    // =========================================================================
+    // INICIALIZAÇÃO E LEITURA DE LINKS INTELIGENTES POR URL
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!API_URL || API_URL.includes('COLE_AQUI')) {
+        document.getElementById('aviso-api').style.display = 'block';
+      }
+      popularSelectAreas();
+      popularChecklistAreasParecerista();
+      adicionarCampoAutor(); // 1º autor obrigatório
+      processarParametrosURL();
+    });
+
+    function processarParametrosURL() {
+      const params = new URLSearchParams(window.location.search);
+      const aba = (params.get('aba') || '').toLowerCase();
+      const protocolo = params.get('protocolo') || '';
+      const reenvio = params.get('reenvio') || '';
+      const codigo = params.get('codigo') || '';
+      const acao = (params.get('acao') || '').toLowerCase();
+
+      if (aba === 'parecerista') {
+        trocarAba('parecerista');
+        if (protocolo) {
+          document.getElementById('par-protocolo').value = protocolo;
+          if (acao === 'recusar') {
+            document.getElementById('msg-parecerista').innerHTML =
+              '<div class="alert alert-warning">Informe seu e-mail cadastrado e clique em <strong>Validar Acesso</strong> para registrar a recusa do convite.</div>';
+          }
+        }
+      } else if (aba === 'autor' && reenvio) {
+        trocarAba('autor');
+        trocarSubAbaAutor('reenvio-corrigida');
+        document.getElementById('reenv-protocolo').value = reenvio;
+      } else if (aba === 'editor') {
+        trocarAba('editor');
+      } else if (aba === 'validar') {
+        trocarAba('validar');
+        if (codigo) {
+          document.getElementById('val-codigo').value = codigo;
+          validarDocumentoPublico(null, codigo);
+        }
+      } else if (aba === 'documento' && codigo) {
+        trocarAba('validar');
+        carregarSegundaViaDocumento(codigo);
+      }
+    }
+
+    // =========================================================================
+    // NAVEGAÇÃO E UTILITÁRIOS DE UI
+    // =========================================================================
+    function trocarAba(nome) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const sec = document.getElementById('tab-' + nome);
+      const btn = document.querySelector(`.nav-btn[data-tab="${nome}"]`);
+      if (sec) sec.classList.add('active');
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function trocarSubAbaAutor(sub) {
+      document.querySelectorAll('#tab-autor .subtab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#tab-autor .subtab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelector(`#tab-autor .subtab-btn[data-subtab="${sub}"]`).classList.add('active');
+      document.getElementById('autor-' + sub).classList.add('active');
+    }
+
+    function trocarSubAbaEditor(sub) {
+      document.querySelectorAll('#editor-dashboard .subtab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#editor-dashboard .subtab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelector(`#editor-dashboard .subtab-btn[data-esub="${sub}"]`).classList.add('active');
+      document.getElementById('editor-sub-' + sub).classList.add('active');
+    }
+
+    function mostrarCarregamento(titulo, texto) {
+      document.getElementById('loading-titulo').textContent = titulo || 'Processando...';
+      document.getElementById('loading-texto').textContent = texto || 'Aguarde um instante. Não feche esta janela.';
+      document.getElementById('loading-overlay').classList.add('show');
+    }
+
+    function esconderCarregamento() {
+      document.getElementById('loading-overlay').classList.remove('show');
+    }
+
+    function escHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function chamarAPI(payload, tituloLoading, textoLoading) {
+      if (!API_URL || API_URL.includes('COLE_AQUI')) {
+        throw new Error('URL do Google Apps Script não configurada no index.html.');
+      }
+      mostrarCarregamento(tituloLoading, textoLoading);
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+        if (!data.ok) {
+          throw new Error(data.erro || 'Não foi possível concluir a operação.');
+        }
+        return data;
+      } finally {
+        esconderCarregamento();
+      }
+    }
+
+    function lerArquivoComoBase64(file, maxMB) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve(null);
+        if (file.size > maxMB * 1024 * 1024) {
+          return reject(new Error(`O arquivo excede o limite máximo de ${maxMB} MB.`));
+        }
+        const reader = new FileReader();
+        reader.onload = () => resolve({
+          nome: file.name,
+          mime: file.type || 'application/octet-stream',
+          base64: reader.result
+        });
+        reader.onerror = () => reject(new Error('Falha ao ler o arquivo selecionado.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function contarPalavras(txt) {
+      const limpo = String(txt || '').trim();
+      return limpo ? limpo.split(/\s+/).length : 0;
+    }
+
+    function atualizarContadorPalavras(textareaId, counterId, limite) {
+      const el = document.getElementById(textareaId);
+      const cnt = document.getElementById(counterId);
+      const total = contarPalavras(el.value);
+      cnt.textContent = `${total} / ${limite} palavras`;
+      cnt.classList.toggle('over', total > limite);
+    }
+
+    // =========================================================================
+    // POPULAR ÁREAS E CAMPOS DE AUTORES
+    // =========================================================================
+    function popularSelectAreas() {
+      const sel = document.getElementById('sub-area');
+      let html = '<option value="">Selecione a área temática...</option>';
+      GRUPOS_AREAS.forEach(g => {
+        html += `<optgroup label="${escHTML(g.grupo)}">`;
+        g.itens.forEach(item => {
+          html += `<option value="${escHTML(item)}">${escHTML(item)}</option>`;
+        });
+        html += '</optgroup>';
+      });
+      sel.innerHTML = html;
+    }
+
+    function popularChecklistAreasParecerista() {
+      const box = document.getElementById('ed-par-areas-checklist');
+      box.innerHTML = TODAS_AREAS.filter(a => a !== 'Outros').map(a =>
+        `<label><input type="checkbox" name="ed-par-area" value="${escHTML(a)}"> ${escHTML(a)}</label>`
+      ).join('');
+    }
+
+    function toggleAreaOutro() {
+      const val = document.getElementById('sub-area').value;
+      const wrap = document.getElementById('wrap-area-outro');
+      const inp = document.getElementById('sub-area-outro');
+      wrap.style.display = val === 'Outros' ? 'flex' : 'none';
+      inp.required = val === 'Outros';
+    }
+
+    function adicionarCampoAutor() {
+      const lista = document.getElementById('lista-autores');
+      const qtd = lista.querySelectorAll('.author-row').length;
+      if (qtd >= 5) return;
+      const idx = qtd + 1;
+      const div = document.createElement('div');
+      div.className = 'author-row';
+      div.innerHTML = `
+        <div class="author-header">
+          <span>Autor ${idx}${idx === 1 ? ' (Autor Correspondente)' : ''}</span>
+          ${idx > 1 ? '<button type="button" class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="removerAutor(this)">Remover</button>' : ''}
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Nome Completo <span class="req">*</span></label>
+            <input type="text" class="aut-nome" required placeholder="Nome completo sem abreviações">
+          </div>
+          <div class="field">
+            <label>E-mail <span class="req">*</span></label>
+            <input type="email" class="aut-email" required placeholder="email@instituicao.edu.br">
+          </div>
+          <div class="field">
+            <label>ORCID <span class="req">*</span></label>
+            <input type="text" class="aut-orcid" required placeholder="https://orcid.org/0000-0000-0000-0000">
+          </div>
+          <div class="field">
+            <label>Afiliação Institucional <span class="req">*</span></label>
+            <input type="text" class="aut-afil" required placeholder="Ex.: Universidade Estadual do Piauí (UESPI)">
+          </div>
+        </div>
+      `;
+      lista.appendChild(div);
+      atualizarBotaoAutores();
+    }
+
+    function removerAutor(btn) {
+      btn.closest('.author-row').remove();
+      document.querySelectorAll('#lista-autores .author-row').forEach((row, i) => {
+        const span = row.querySelector('.author-header span');
+        span.textContent = `Autor ${i + 1}${i === 0 ? ' (Autor Correspondente)' : ''}`;
+      });
+      atualizarBotaoAutores();
+    }
+
+    function atualizarBotaoAutores() {
+      const qtd = document.querySelectorAll('#lista-autores .author-row').length;
+      document.getElementById('btn-add-autor').disabled = qtd >= 5;
+    }
+
+    // =========================================================================
+    // 1. AÇÕES DA ÁREA DO AUTOR
+    // =========================================================================
+    async function enviarSubmissao(ev) {
+      ev.preventDefault();
+      const btn = document.getElementById('btn-enviar-sub');
+      const msg = document.getElementById('msg-submissao');
+      msg.innerHTML = '';
+
+      const r1 = document.getElementById('sub-resumo1').value.trim();
+      const r2 = document.getElementById('sub-resumo2').value.trim();
+      const r3 = document.getElementById('sub-resumo3').value.trim();
+      if (contarPalavras(r1) > 150 || contarPalavras(r2) > 150 || (r3 && contarPalavras(r3) > 150)) {
+        msg.innerHTML = '<div class="alert alert-danger">Os resumos devem conter no máximo <strong>150 palavras</strong> cada, conforme as normas da revista.</div>';
+        return;
+      }
+
+      const fileInput = document.getElementById('sub-arquivo');
+      const file = fileInput.files[0];
+      if (!file) {
+        msg.innerHTML = '<div class="alert alert-danger">Anexe o arquivo do manuscrito anonimizado.</div>';
+        return;
+      }
+      const extOk = ['.docx', '.odt', '.rtf'].some(e => file.name.toLowerCase().endsWith(e));
+      if (!extOk) {
+        msg.innerHTML = '<div class="alert alert-danger">Formato inválido. Envie apenas arquivos <strong>.docx</strong>, <strong>.odt</strong> ou <strong>.rtf</strong>.</div>';
+        return;
+      }
+
+      const autores = [];
+      document.querySelectorAll('#lista-autores .author-row').forEach(row => {
+        autores.push({
+          nome: row.querySelector('.aut-nome').value.trim(),
+          email: row.querySelector('.aut-email').value.trim(),
+          orcid: row.querySelector('.aut-orcid').value.trim(),
+          afiliacao: row.querySelector('.aut-afil').value.trim()
+        });
+      });
+
+      btn.disabled = true;
+      try {
+        const arq = await lerArquivoComoBase64(file, 10);
+        const res = await chamarAPI({
+          acao: 'submeterManuscrito',
+          secao: document.getElementById('sub-secao').value,
+          areaTematica: document.getElementById('sub-area').value,
+          areaOutro: document.getElementById('sub-area-outro').value.trim(),
+          idioma: document.getElementById('sub-idioma').value,
+          titulo: document.getElementById('sub-titulo').value.trim(),
+          resumoPrincipal: r1,
+          resumoIngles: r2,
+          resumoOpcional: r3,
+          palavrasChave: document.getElementById('sub-palavras').value.trim(),
+          agenciaFomento: document.getElementById('sub-fomento').value.trim(),
+          autores: autores,
+          arquivoNome: arq.nome,
+          arquivoMime: arq.mime,
+          arquivoBase64: arq.base64
+        }, 'Enviando manuscrito...', 'Enviando arquivo para o sistema da Revista Nexosfera, aguarde... Não feche esta janela.');
+
+        msg.innerHTML = `<div class="alert alert-success"><strong>✅ Submissão concluída com sucesso!</strong><br>Seu protocolo é <strong>${escHTML(res.protocolo)}</strong>. Uma confirmação foi enviada para o e-mail do autor correspondente.</div>`;
+        document.getElementById('form-submissao').reset();
+        document.getElementById('lista-autores').innerHTML = '';
+        adicionarCampoAutor();
+        atualizarContadorPalavras('sub-resumo1', 'cnt-resumo1', 150);
+        atualizarContadorPalavras('sub-resumo2', 'cnt-resumo2', 150);
+        atualizarContadorPalavras('sub-resumo3', 'cnt-resumo3', 150);
+        toggleAreaOutro();
+      } catch (err) {
+        msg.innerHTML = `<div class="alert alert-danger">Erro: ${escHTML(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function verificarReenvio(ev) {
+      ev.preventDefault();
+      const msg = document.getElementById('msg-reenvio');
+      const formEnv = document.getElementById('form-enviar-corrigida');
+      msg.innerHTML = '';
+      formEnv.style.display = 'none';
+
+      const protocolo = document.getElementById('reenv-protocolo').value.trim();
+      const email = document.getElementById('reenv-email').value.trim();
+
+      try {
+        const res = await chamarAPI({
+          acao: 'verificarReenvio',
+          protocolo,
+          email
+        }, 'Verificando protocolo...', 'Consultando status da submissão...');
+
+        reenvioAtual = { protocolo, email };
+        document.getElementById('info-reenvio-trabalho').innerHTML =
+          `<strong>Protocolo liberado:</strong> ${escHTML(res.submissao.protocolo)}<br>` +
+          `<strong>Título:</strong> ${escHTML(res.submissao.titulo)}<br>` +
+          `<strong>Prazo limite de reenvio:</strong> ${escHTML(res.submissao.prazoCorrecao || '10 dias')}`;
+        formEnv.style.display = 'block';
+      } catch (err) {
+        msg.innerHTML = `<div class="alert alert-danger">${escHTML(err.message)}</div>`;
+      }
+    }
+
+    async function enviarVersaoCorrigida(ev) {
+      ev.preventDefault();
+      const btn = document.getElementById('btn-enviar-corrigida');
+      const msg = document.getElementById('msg-reenvio');
+      const file = document.getElementById('reenv-arquivo').files[0];
+      if (!file || !reenvioAtual) return;
+
+      const extOk = ['.docx', '.odt', '.rtf'].some(e => file.name.toLowerCase().endsWith(e));
+      if (!extOk) {
+        msg.innerHTML = '<div class="alert alert-danger">Envie apenas arquivos .docx, .odt ou .rtf.</div>';
+        return;
+      }
+
+      btn.disabled = true;
+      try {
+        const arq = await lerArquivoComoBase64(file, 10);
+        const res = await chamarAPI({
+          acao: 'enviarVersaoCorrigida',
+          protocolo: reenvioAtual.protocolo,
+          email: reenvioAtual.email,
+          notaAlteracoes: document.getElementById('reenv-nota').value.trim(),
+          arquivoNome: arq.nome,
+          arquivoMime: arq.mime,
+          arquivoBase64: arq.base64
+        }, 'Enviando versão corrigida...', 'Enviando arquivo revisado para o sistema, aguarde...');
+
+        msg.innerHTML = `<div class="alert alert-success">✅ ${escHTML(res.mensagem)} O Editor-Chefe já foi notificado.</div>`;
+        document.getElementById('form-enviar-corrigida').reset();
+        document.getElementById('form-enviar-corrigida').style.display = 'none';
+      } catch (err) {
+        msg.innerHTML = `<div class="alert alert-danger">${escHTML(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // 2. AÇÕES DA ÁREA DO PARECERISTA
+    // =========================================================================
+    async function validarAcessoParecerista(ev) {
+      ev.preventDefault();
+      const msg = document.getElementById('msg-parecerista');
+      const painel = document.getElementById('painel-avaliacao-liberado');
+      msg.innerHTML = '';
+      painel.style.display = 'none';
+
+      const protocolo = document.getElementById('par-protocolo').value.trim();
+      const email = document.getElementById('par-email').value.trim();
+
+      try {
+        const res = await chamarAPI({
+          acao: 'validarAcessoParecerista',
+          protocolo,
+          email
+        }, 'Validando protocolo...', 'Verificando convite duplo-cego...');
+
+        avaliacaoAtual = { ...res.avaliacao, email };
+        document.getElementById('av-secao-area').textContent = `${avaliacaoAtual.secao} • ${avaliacaoAtual.areaTematica}`;
+        document.getElementById('av-titulo').textContent = avaliacaoAtual.titulo;
+        document.getElementById('av-nome-par').textContent = avaliacaoAtual.nomeParecerista;
+        document.getElementById('av-prazo').textContent = avaliacaoAtual.prazoEntrega || '10 dias';
+        document.getElementById('av-resumo').textContent = avaliacaoAtual.resumoPrincipal;
+        document.getElementById('av-link-arquivo').href = avaliacaoAtual.arquivoAnonimizadoUrl;
+
+        const blocoResp = document.getElementById('av-bloco-ja-respondido');
+        const blocoForm = document.getElementById('av-bloco-formulario');
+
+        if (avaliacaoAtual.status === 'Concluído') {
+          blocoForm.style.display = 'none';
+          blocoResp.style.display = 'block';
+          blocoResp.innerHTML = `
+            <div class="alert alert-success">
+              <strong>✅ Parecer já enviado!</strong> Agradecemos pela colaboração.<br>
+              Código da Declaração: <strong>${escHTML(avaliacaoAtual.codigoDeclaracao)}</strong><br><br>
+              <button type="button" class="btn btn-primary btn-sm" onclick="carregarSegundaViaDocumento('${escHTML(avaliacaoAtual.codigoDeclaracao)}')">
+                📄 Reabrir Declaração Oficial (PDF)
+              </button>
+            </div>`;
+        } else if (avaliacaoAtual.status === 'Recusado') {
+          blocoForm.style.display = 'none';
+          blocoResp.style.display = 'block';
+          blocoResp.innerHTML = '<div class="alert alert-warning">Este convite foi marcado como <strong>Recusado</strong>. Obrigado por avisar a editoria.</div>';
+        } else {
+          blocoResp.style.display = 'none';
+          blocoForm.style.display = 'block';
+          const params = new URLSearchParams(window.location.search);
+          document.getElementById('box-recusa-convite').style.display = params.get('acao') === 'recusar' ? 'block' : 'none';
+        }
+
+        painel.style.display = 'block';
+      } catch (err) {
+        msg.innerHTML = `<div class="alert alert-danger">${escHTML(err.message)}</div>`;
+      }
+    }
+
+    function toggleBoxRecusa() {
+      const box = document.getElementById('box-recusa-convite');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    async function confirmarRecusaConvite() {
+      if (!avaliacaoAtual) return;
+      const motivo = document.getElementById('recusa-motivo').value.trim();
+      try {
+        const res = await chamarAPI({
+          acao: 'recusarConviteParecerista',
+          protocolo: avaliacaoAtual.protocoloAvaliacao,
+          email: avaliacaoAtual.email,
+          motivo
+        }, 'Registrando recusa...', 'Notificando o Editor-Chefe...');
+
+        document.getElementById('av-bloco-formulario').style.display = 'none';
+        const blocoResp = document.getElementById('av-bloco-ja-respondido');
+        blocoResp.style.display = 'block';
+        blocoResp.innerHTML = `<div class="alert alert-warning">${escHTML(res.mensagem)}</div>`;
+      } catch (err) {
+        alert('Erro: ' + err.message);
+      }
+    }
+
+    async function submeterParecer(ev) {
+      ev.preventDefault();
+      if (!avaliacaoAtual) return;
+      const btn = document.getElementById('btn-enviar-parecer');
+      const file = document.getElementById('av-arquivo').files[0];
+
+      if (file) {
+        const extOk = ['.docx', '.odt', '.rtf', '.pdf'].some(e => file.name.toLowerCase().endsWith(e));
+        if (!extOk) {
+          alert('Formato inválido. Aceitos: .docx, .odt, .rtf ou .pdf.');
+          return;
+        }
+      }
+
+      btn.disabled = true;
+      try {
+        const arq = file ? await lerArquivoComoBase64(file, 10) : null;
+        const res = await chamarAPI({
+          acao: 'submeterParecer',
+          protocolo: avaliacaoAtual.protocoloAvaliacao,
+          email: avaliacaoAtual.email,
+          critOriginalidade: document.getElementById('crit-orig').value,
+          critMetodologia: document.getElementById('crit-metod').value,
+          critClareza: document.getElementById('crit-clareza').value,
+          critNormas: document.getElementById('crit-normas').value,
+          veredito: document.getElementById('av-veredito').value,
+          parecerTexto: document.getElementById('av-parecer-texto').value.trim(),
+          arquivoNome: arq ? arq.nome : '',
+          arquivoMime: arq ? arq.mime : '',
+          arquivoBase64: arq ? arq.base64 : ''
+        }, 'Enviando parecer...', 'Gravando avaliação e emitindo Declaração Oficial com QR Code...');
+
+        document.getElementById('av-bloco-formulario').style.display = 'none';
+        const blocoResp = document.getElementById('av-bloco-ja-respondido');
+        blocoResp.style.display = 'block';
+        blocoResp.innerHTML = `
+          <div class="alert alert-success">
+            <strong>✅ ${escHTML(res.mensagem)}</strong><br>
+            Código de Autenticidade: <strong>${escHTML(res.documento.codigo)}</strong><br><br>
+            <button type="button" class="btn btn-primary btn-sm" onclick='abrirModalDocumento(${JSON.stringify(res.documento).replace(/'/g, "&#39;")})'>
+              📄 Abrir Declaração Oficial (PDF)
+            </button>
+          </div>`;
+
+        abrirModalDocumento(res.documento);
+      } catch (err) {
+        alert('Erro ao enviar parecer: ' + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // 3. AÇÕES DO PAINEL DO EDITOR-CHEFE
+    // =========================================================================
+    async function fazerLoginEditor(ev) {
+      ev.preventDefault();
+      const pin = document.getElementById('editor-pin-input').value.trim();
+      const msg = document.getElementById('msg-editor-login');
+      msg.innerHTML = '';
+      try {
+        await chamarAPI({ acao: 'loginEditor', pin }, 'Autenticando...', 'Validando credenciais no servidor...');
+        editorPinSessao = pin;
+        document.getElementById('editor-login-card').style.display = 'none';
+        document.getElementById('editor-dashboard').style.display = 'block';
+        await carregarPainelEditor();
+      } catch (err) {
+        msg.innerHTML = `<div class="alert alert-danger">${escHTML(err.message)}</div>`;
+      }
+    }
+
+    function sairEditor() {
+      editorPinSessao = '';
+      dadosEditorCache = { submissoes: [], pareceristas: [] };
+      document.getElementById('editor-pin-input').value = '';
+      document.getElementById('editor-dashboard').style.display = 'none';
+      document.getElementById('editor-login-card').style.display = 'block';
+    }
+
+    async function carregarPainelEditor() {
+      try {
+        const res = await chamarAPI(
+          { acao: 'listarPainelEditor', pin: editorPinSessao },
+          'Carregando painel editorial...',
+          'Sincronizando submissões, pareceristas e rodízio inteligente...'
+        );
+        dadosEditorCache = {
+          submissoes: res.submissoes || [],
+          pareceristas: res.pareceristas || []
+        };
+        renderizarSubmissoesEditor();
+        renderizarTabelaPareceristas();
+      } catch (err) {
+        alert('Erro ao carregar painel: ' + err.message);
+      }
+    }
+
+    function classeBadgeStatus(st) {
+      const s = String(st || '').toLowerCase();
+      if (s.includes('triagem') && !s.includes('rejeit')) return 'b-triagem';
+      if (s.includes('avalia')) return 'b-avaliacao';
+      if (s.includes('ressalva')) return 'b-ressalvas';
+      if (s.includes('corrigida')) return 'b-corrigida';
+      if (s.includes('aprovado') || s === 'ativo' || s === 'concluído') return 'b-aprovado';
+      if (s.includes('rejeit') || s === 'recusado') return 'b-rejeitado';
+      if (s.includes('pendente')) return 'b-pendente';
+      return 'b-inativo';
+    }
+
+    function filtrarSubmissoesAtuais() {
+      const st = document.getElementById('filtro-status-sub').value;
+      const q = document.getElementById('busca-sub').value.trim().toLowerCase();
+      return dadosEditorCache.submissoes.filter(s => {
+        if (st !== 'TODOS' && s.status !== st) return false;
+        if (q) {
+          const alvo = `${s.protocolo} ${s.titulo} ${s.autoresNomes} ${s.areaTematica} ${s.secao}`.toLowerCase();
+          if (!alvo.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderizarSubmissoesEditor() {
+      const container = document.getElementById('lista-submissoes-editor');
+      const lista = filtrarSubmissoesAtuais();
+
+      if (lista.length === 0) {
+        container.innerHTML = '<div class="card"><p style="margin:0;text-align:center;">Nenhuma submissão encontrada com os filtros atuais.</p></div>';
+        return;
+      }
+
+      const pareceristasAtivos = dadosEditorCache.pareceristas.filter(p => p.status === 'Ativo');
+      const opcoesPareceristasHTML = (selecionadoId) => {
+        let html = '<option value="">-- Selecionar parecerista --</option>';
+        pareceristasAtivos.forEach(p => {
+          const sel = String(p.id) === String(selecionadoId) ? 'selected' : '';
+          html += `<option value="${escHTML(p.id)}" ${sel}>${escHTML(p.nome)} (${escHTML(p.areas || 'Sem área')}) — ${p.totalAvaliacoes} aval.</option>`;
+        });
+        return html;
+      };
+
+      container.innerHTML = lista.map(s => {
+        const sug1 = s.sugestoesPareceristas[0] ? s.sugestoesPareceristas[0].id : '';
+        const sug2 = s.sugestoesPareceristas[1] ? s.sugestoesPareceristas[1].id : '';
+        const badgesSug = s.sugestoesPareceristas.length
+          ? s.sugestoesPareceristas.map(x => `<span class="badge b-triagem">${escHTML(x.nome)} (${escHTML(x.tipoMatch)} • ${x.totalAvaliacoes} aval.)</span>`).join(' ')
+          : '<span class="badge b-pendente">Nenhum parecerista elegível encontrado automaticamente para esta área</span>';
+
+        const temRecusa = s.avaliacoes.some(a => a.status === 'Recusado');
+        const avalsHTML = s.avaliacoes.length ? s.avaliacoes.map(a => `
+          <div class="review-pill">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+              <strong>${escHTML(a.nomeParecerista)} (${escHTML(a.protocoloAvaliacao)})</strong>
+              <span class="badge ${classeBadgeStatus(a.status)}">${escHTML(a.status)}${a.veredito ? ' • ' + escHTML(a.veredito) : ''}</span>
+            </div>
+            <div class="sub-meta">Convite: ${escHTML(a.dataConvite)} • Prazo: ${escHTML(a.prazoEntrega)}</div>
+            ${a.status === 'Recusado' ? `<div style="color:var(--danger);font-size:0.84rem;margin-top:4px;">Motivo da recusa: ${escHTML(a.motivoRecusa)}</div>` : ''}
+            ${a.status === 'Concluído' ? `
+              <div style="font-size:0.83rem;margin-top:6px;color:var(--text-title);">
+                <strong>Critérios:</strong> Orig: ${escHTML(a.critOriginalidade)} | Metod: ${escHTML(a.critMetodologia)} | Clareza: ${escHTML(a.critClareza)} | Normas: ${escHTML(a.critNormas)}
+              </div>
+              <div style="font-size:0.85rem;margin-top:6px;white-space:pre-line;background:#F8FAFC;padding:8px;border-radius:6px;">${escHTML(a.parecerTexto)}</div>
+              ${a.arquivoCorrigidoUrl ? `<div style="margin-top:6px;"><a href="${escHTML(a.arquivoCorrigidoUrl)}" target="_blank" rel="noopener">📎 Abrir arquivo comentado pelo parecerista</a></div>` : ''}
+            ` : ''}
+          </div>
+        `).join('') : '<div class="sub-meta">Nenhum parecerista convidado ainda.</div>';
+
+        const pid = escHTML(s.protocolo);
+        return `
+          <div class="sub-card">
+            <div class="sub-header">
+              <div>
+                <span class="badge ${classeBadgeStatus(s.status)}">${escHTML(s.status)}</span>
+                <span class="badge b-inativo">${pid}</span>
+                <span class="badge b-triagem">${escHTML(s.secao)} • ${escHTML(s.areaTematica)}${s.areaOutro ? ' (' + escHTML(s.areaOutro) + ')' : ''}</span>
+                <h3 style="margin:8px 0 4px;">${escHTML(s.titulo)}</h3>
+                <div class="sub-meta">
+                  <strong>Autores:</strong> ${escHTML(s.autoresNomes)} (${escHTML(s.afiliacoes)})<br>
+                  <strong>E-mail correspondente:</strong> ${escHTML(s.emailCorrespondente)} • <strong>Submetido em:</strong> ${escHTML(s.dataSubmissao)}
+                </div>
+              </div>
+              <div class="btn-row">
+                <a href="${escHTML(s.arquivoOriginalUrl)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📄 Manuscrito Original</a>
+                ${s.versaoCorrigidaUrl ? `<a href="${escHTML(s.versaoCorrigidaUrl)}" target="_blank" rel="noopener" class="btn btn-success btn-sm">📄 Versão Corrigida (${escHTML(s.dataReenvio)})</a>` : ''}
+              </div>
+            </div>
+
+            <details style="margin-bottom:10px;font-size:0.88rem;">
+              <summary style="cursor:pointer;font-weight:600;color:var(--navy-dark);">Ver Resumo e Nota de Alterações</summary>
+              <p style="margin:8px 0;white-space:pre-line;">${escHTML(s.resumoPrincipal)}</p>
+              ${s.notaAlteracoesAutor ? `<div class="alert alert-success" style="margin-top:8px;"><strong>Nota de alterações do autor:</strong><br>${escHTML(s.notaAlteracoesAutor)}</div>` : ''}
+            </details>
+
+            <!-- BLOCO DE TRIAGEM E DISPARO PARA PARECERISTAS -->
+            <div class="sub-panel-box">
+              <strong>🎯 Triagem &amp; Rodízio de Pareceristas (conflitos de interesse filtrados automaticamente):</strong>
+              ${temRecusa ? '<div style="color:var(--danger);font-size:0.84rem;margin:4px 0;">⚠️ Houve recusa de convite neste artigo. Selecione abaixo o próximo parecerista sugerido pelo rodízio.</div>' : ''}
+              <div style="margin:6px 0 10px;">Sugeridos: ${badgesSug}</div>
+              <div class="form-grid" style="margin-bottom:10px;">
+                <div class="field">
+                  <label>Parecerista 1</label>
+                  <select id="sel-p1-${pid}">${opcoesPareceristasHTML(sug1)}</select>
+                </div>
+                <div class="field">
+                  <label>Parecerista 2</label>
+                  <select id="sel-p2-${pid}">${opcoesPareceristasHTML(sug2)}</select>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" onclick="dispararPareceristas('${pid}')">
+                  ✉️ Aprovar Triagem e Disparar aos Pareceristas
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="toggleDeskReject('${pid}')">
+                  ⛔ Rejeição Rápida (Desk Reject)
+                </button>
+              </div>
+              <div id="desk-reject-${pid}" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+                <div class="form-grid">
+                  <div class="field">
+                    <label>Motivo Padrão (Item 1.4 das Diretrizes)</label>
+                    <select id="motivo-rej-${pid}">
+                      <option value="Manuscrito com identificação de autoria no texto ou nas propriedades do arquivo (quebra do duplo-cego).">Identificação de autoria (quebra do duplo-cego)</option>
+                      <option value="Manuscrito fora das normas de formatação, extensão ou referências ABNT NBR 6023.">Fora das normas/formatação</option>
+                      <option value="Temática fora do escopo editorial da Revista Nexosfera.">Fora do escopo da revista</option>
+                      <option value="Submissão incompleta ou arquivo corrompido/ilegível.">Submissão incompleta</option>
+                      <option value="Indícios de geração de conteúdo por Inteligência Artificial, vedada pelas diretrizes.">Indícios de uso de Inteligência Artificial</option>
+                    </select>
+                  </div>
+                  <div class="field" style="justify-content:flex-end;">
+                    <button type="button" class="btn btn-danger btn-sm" onclick="confirmarDeskReject('${pid}')">Confirmar Recusa Sumária e Avisar Autor</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BLOCO DE PARECERES RECEBIDOS E DECISÃO FINAL -->
+            <div class="sub-panel-box">
+              <strong>📋 Avaliações Duplo-Cegas:</strong>
+              ${avalsHTML}
+
+              <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;">
+              <strong>⚖️ Decisão Editorial e Carta de Aceite:</strong>
+              <div class="form-grid" style="margin-top:8px;">
+                <div class="field">
+                  <label>Decisão a Enviar ao Autor (anexa pareceres anonimizados + links)</label>
+                  <select id="decisao-sel-${pid}">
+                    <option value="Aprovado com ressalvas">Aprovado com ressalvas (prazo de 10 dias + link de reenvio)</option>
+                    <option value="Aprovado">Aprovado para publicação</option>
+                    <option value="Rejeitado">Rejeitado</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Observação opcional do Editor-Chefe</label>
+                  <input type="text" id="decisao-obs-${pid}" placeholder="Nota breve opcional para o autor...">
+                </div>
+              </div>
+              <div class="btn-row" style="margin-top:10px;">
+                <button type="button" class="btn btn-navy btn-sm" onclick="enviarDecisaoAutores('${pid}')">
+                  📨 Enviar Decisão aos Autores
+                </button>
+                <button type="button" class="btn btn-success btn-sm" onclick="emitirCartaAceite('${pid}', true)">
+                  🏆 Emitir Carta de Aceite (PDF + Enviar Link ao Autor)
+                </button>
+                ${s.codigoCartaAceite ? `<button type="button" class="btn btn-outline btn-sm" onclick="carregarSegundaViaDocumento('${escHTML(s.codigoCartaAceite)}')">📄 Reabrir Carta (${escHTML(s.codigoCartaAceite)})</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function dispararPareceristas(protocoloSub) {
+      const p1 = document.getElementById('sel-p1-' + protocoloSub).value;
+      const p2 = document.getElementById('sel-p2-' + protocoloSub).value;
+      const ids = [p1, p2].filter((v, i, arr) => v && arr.indexOf(v) === i);
+      if (ids.length === 0) {
+        alert('Selecione pelo menos 1 parecerista (recomendado: 2).');
+        return;
+      }
+      if (!confirm(`Confirmar envio duplo-cego do trabalho ${protocoloSub} para ${ids.length} parecerista(s)?`)) return;
+      try {
+        const res = await chamarAPI({
+          acao: 'dispararPareceristas',
+          pin: editorPinSessao,
+          protocoloSubmissao: protocoloSub,
+          pareceristaIds: ids
+        }, 'Disparando convites...', 'Gerando códigos de protocolo e enviando e-mails duplo-cegos...');
+        alert(res.mensagem);
+        await carregarPainelEditor();
+      } catch (err) {
+        alert('Erro: ' + err.message);
+      }
+    }
+
+    function toggleDeskReject(protocoloSub) {
+      const el = document.getElementById('desk-reject-' + protocoloSub);
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    async function confirmarDeskReject(protocoloSub) {
+      const motivo = document.getElementById('motivo-rej-' + protocoloSub).value;
+      if (!confirm(`Confirmar rejeição rápida na triagem para ${protocoloSub}? O autor será notificado por e-mail.`)) return;
+      try {
+        const res = await chamarAPI({
+          acao: 'rejeicaoRapida',
+          pin: editorPinSessao,
+          protocoloSubmissao: protocoloSub,
+          motivo
+        }, 'Registrando recusa...', 'Enviando notificação de triagem ao autor...');
+        alert(res.mensagem);
+        await carregarPainelEditor();
+      } catch (err) {
+        alert('Erro: ' + err.message);
+      }
+    }
+
+    async function enviarDecisaoAutores(protocoloSub) {
+      const decisao = document.getElementById('decisao-sel-' + protocoloSub).value;
+      const observacaoEditor = document.getElementById('decisao-obs-' + protocoloSub).value.trim();
+      if (!confirm(`Enviar decisão "${decisao}" para o autor correspondente de ${protocoloSub} com os pareceres anonimizados?`)) return;
+      try {
+        const res = await chamarAPI({
+          acao: 'enviarDecisaoAutores',
+          pin: editorPinSessao,
+          protocoloSubmissao: protocoloSub,
+          decisao,
+          observacaoEditor
+        }, 'Enviando decisão...', 'Montando pareceres anonimizados e enviando e-mail aos autores...');
+        alert(res.mensagem);
+        await carregarPainelEditor();
+      } catch (err) {
+        alert('Erro: ' + err.message);
+      }
+    }
+
+    async function emitirCartaAceite(protocoloSub, notificarAutor) {
+      try {
+        const res = await chamarAPI({
+          acao: 'emitirCartaAceite',
+          pin: editorPinSessao,
+          protocoloSubmissao: protocoloSub,
+          notificarAutor
+        }, 'Gerando Carta de Aceite...', 'Autenticando documento e carregando assinatura protegida...');
+        abrirModalDocumento(res.documento);
+        await carregarPainelEditor();
+      } catch (err) {
+        alert('Erro: ' + err.message);
+      }
+    }
+
+    // Exportação rápida de relatório CSV no Painel do Editor (UTF-8 BOM para Excel BR)
+    function exportarRelatorioCSV() {
+      const lista = filtrarSubmissoesAtuais();
+      if (lista.length === 0) {
+        alert('Não há registros para exportar com o filtro atual.');
+        return;
+      }
+      const cab = [
+        'Protocolo', 'Data Submissao', 'Status', 'Secao', 'Area Tematica',
+        'Idioma', 'Titulo', 'Autores', 'Email Correspondente', 'Afiliacoes',
+        'Agencia Fomento', 'Pareceristas Designados', 'Prazo Correcao', 'Codigo Carta Aceite'
+      ];
+      const csvCell = (v) => '"' + String(v || '').replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"';
+      const linhas = [cab.map(csvCell).join(';')];
+      lista.forEach(s => {
+        const pars = s.avaliacoes.map(a => `${a.nomeParecerista} [${a.status}${a.veredito ? '/' + a.veredito : ''}]`).join(' | ');
+        linhas.push([
+          s.protocolo, s.dataSubmissao, s.status, s.secao, s.areaTematica,
+          s.idioma, s.titulo, s.autoresNomes, s.emailCorrespondente, s.afiliacoes,
+          s.agenciaFomento, pars, s.prazoCorrecao, s.codigoCartaAceite
+        ].map(csvCell).join(';'));
+      });
+      const blob = new Blob(['\uFEFF' + linhas.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const hoje = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `relatorio_nexosfera_${hoje}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // ===== GESTÃO DE PARECERISTAS (CRUD SEM APAGAR REGISTROS) =====
+    function renderizarTabelaPareceristas() {
+      const tbody = document.getElementById('tbody-pareceristas');
+      const st = document.getElementById('filtro-status-par').value;
+      const q = document.getElementById('busca-par').value.trim().toLowerCase();
+
+      const lista = dadosEditorCache.pareceristas.filter(p => {
+        if (st !== 'TODOS' && p.status !== st) return false;
+        if (q) {
+          const alvo = `${p.nome} ${p.email} ${p.areas} ${p.afiliacao}`.toLowerCase();
+          if (!alvo.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (lista.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Nenhum parecerista encontrado.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = lista.map(p => `
+        <tr>
+          <td><strong>${escHTML(p.nome)}</strong><br><span class="sub-meta">${escHTML(p.email)}</span></td>
+          <td>${escHTML(p.afiliacao || '—')}</td>
+          <td>${escHTML(p.areas || 'Sem área definida')}</td>
+          <td><span class="badge ${classeBadgeStatus(p.status)}">${escHTML(p.status)}</span></td>
+          <td>${p.totalAvaliacoes} aval.<br><span class="sub-meta">Últ.: ${escHTML(p.ultimoConvite || 'Nunca')}</span></td>
+          <td>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" onclick="editarParecerista('${escHTML(p.id)}')">✏️ Editar</button>
+              ${p.status === 'Inativo'
+                ? `<button type="button" class="btn btn-success btn-sm" onclick="alterarStatusParecerista('${escHTML(p.id)}', 'Ativo')">Reativar</button>`
+                : `<button type="button" class="btn btn-danger btn-sm" onclick="alterarStatusParecerista('${escHTML(p.id)}', 'Inativo')">Desativar</button>`
+              }
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function editarParecerista(id) {
+      const p = dadosEditorCache.pareceristas.find(x => String(x.id) === String(id));
+      if (!p) return;
+      document.getElementById('titulo-form-par').textContent = 'Editar Parecerista: ' + p.nome;
+      document.getElementById('ed-par-id').value = p.id;
+      document.getElementById('ed-par-nome').value = p.nome;
+      document.getElementById('ed-par-email').value = p.email;
+      document.getElementById('ed-par-afil').value = p.afiliacao || '';
+      const areasArr = String(p.areas || '').split(/[,;]+/).map(s => s.trim());
+      document.querySelectorAll('input[name="ed-par-area"]').forEach(chk => {
+        chk.checked = areasArr.includes(chk.value);
+      });
+      document.getElementById('ed-par-nome').focus();
+    }
+
+    function limparFormParecerista() {
+      document.getElementById('titulo-form-par').textContent = 'Adicionar Novo Parecerista';
+      document.getElementById('form-parecerista-editor').reset();
+      document.getElementById('ed-par-id').value = '';
+    }
+
+    async function salvarPareceristaEditor(ev) {
+      ev.preventDefault();
+      const areasSel = Array.from(document.querySelectorAll('input[name="ed-par-area"]:checked')).map(c => c.value);
+      try {
+        const res = await chamarAPI({
+          acao: 'salvarParecerista',
+          pin: editorPinSessao,
+          id: document.getElementById('ed-par-id').value,
+          nome: document.getElementById('ed-par-nome').value.trim(),
+          email: document.getElementById('ed-par-email').value.trim(),
+          afiliacao: document.getElementById('ed-par-afil').value.trim(),
+          areas: areasSel.join(', ')
+        }, 'Salvando parecerista...', 'Atualizando banco de dados...');
+        alert(res.mensagem);
+        limparFormParecerista();
+        await carregarPainelEditor();
+      } catch (err) {
+        alert('Erro: ' + err.message);
+      }
+    }
+
+    async function importarPareceristasLote() {
+      const texto = document.getElementById('ed-lote-texto').value.trim();
+      const msg = document.getElementById('msg-lote');
+      if (!texto) {
+        msg.innerHTML = '<div class="alert alert-danger">Cole ao menos um nome e e-mail.</div>';
+        return;
+      }
+      try {
+        const res = await chamarAPI({
+          acao: 'importarPareceristasLote',
+          pin: editorPinSessao,
+          textoLote: texto
+        }, 'Importando pareceristas...', 'Gravando lista na planilha...');
+        msg.innerHTML = `<div class="alert alert-success">✅ ${escHTML(res.mensagem)}</div>`;
+        document.getElementById('ed-lote-texto').value = '';
+        await carregarPainelEditor();
+      } catch (err) {
+        msg.innerHTML = `<div class="alert alert-danger">${escHTML(err.message)}</div>`;
+      }
+    }
+
+    async function alterarStatusParecerista(id, novoStatus) {
+      const acaoTxt = novoStatus === 'Inativo' ? 'desativar (preservando o histórico e declarações antigas)' : 'reativar';
+      if (!confirm(`Deseja ${acaoTxt} este parecerista?`)) return;
+      try {
+        const res = await chamarAPI({
+          acao: 'alterarStatusParecerista',
+          pin: editorPinSessao,
+          id,
+          novoStatus
+        }, 'Atualizando status...', 'Salvando alteração na planilha...');
+        alert(res.mensagem);
+        await carregarPainelEditor();
+      } catch (err) {
+        alert('Erro: ' + err.message);
+      }
+    }
+
+    // =========================================================================
+    // 4. VALIDADOR PÚBLICO E SEGUNDA VIA DE DOCUMENTOS
+    // =========================================================================
+    async function validarDocumentoPublico(ev, codigoDireto) {
+      if (ev) ev.preventDefault();
+      const codigo = (codigoDireto || document.getElementById('val-codigo').value || '').trim();
+      const box = document.getElementById('resultado-validacao');
+      if (!codigo) return;
+
+      try {
+        const res = await chamarAPI(
+          { acao: 'validarDocumento', codigo },
+          'Validando código...',
+          'Consultando registro oficial da Revista Nexosfera...'
+        );
+        if (!res.valido) {
+          box.innerHTML = `<div class="alert alert-danger"><strong>❌ Documento não localizado:</strong> ${escHTML(res.mensagem)}</div>`;
+          return;
+        }
+        const d = res.dadosPublicos;
+        box.innerHTML = `
+          <div class="alert alert-success">
+            <h3 style="margin:0 0 10px;color:#0F766E;">✅ ${escHTML(d.status)}</h3>
+            <p style="margin:4px 0;"><strong>Código:</strong> ${escHTML(d.codigo)}</p>
+            <p style="margin:4px 0;"><strong>Tipo de Documento:</strong> ${escHTML(d.tipo)}</p>
+            <p style="margin:4px 0;"><strong>Titular / Autores:</strong> ${escHTML(d.titular)}</p>
+            <p style="margin:4px 0;"><strong>Trabalho:</strong> ${escHTML(d.titulo)}</p>
+            <p style="margin:4px 0;"><strong>Data de Emissão:</strong> ${escHTML(d.dataEmissao)}</p>
+          </div>`;
+      } catch (err) {
+        box.innerHTML = `<div class="alert alert-danger">${escHTML(err.message)}</div>`;
+      }
+    }
+
+    async function carregarSegundaViaDocumento(codigo) {
+      try {
+        const res = await chamarAPI(
+          { acao: 'obterSegundaViaDocumento', codigo },
+          'Carregando documento oficial...',
+          'Gerando segunda via autenticada...'
+        );
+        abrirModalDocumento(res.documento);
+      } catch (err) {
+        alert('Não foi possível abrir o documento: ' + err.message);
+      }
+    }
+
+    // =========================================================================
+    // 5. RENDERIZAÇÃO DE DECLARAÇÃO / CARTA DE ACEITE + QR CODE 100% NO NAVEGADOR
+    // =========================================================================
+    function abrirModalDocumento(doc) {
+      document.getElementById('doc-toolbar-titulo').textContent = `${doc.tipo} — ${doc.codigo}`;
+      const isCarta = doc.tipo === 'Carta de Aceite';
+      const corpoTexto = isCarta
+        ? `Declaramos, para os devidos fins acadêmicos e institucionais, que o manuscrito intitulado <strong>"${escHTML(doc.titulo)}"</strong>, de autoria de <strong>${escHTML(doc.titular)}</strong>, foi avaliado pelo sistema de revisão por pares duplo-cega e encontra-se <strong>APROVADO</strong> para publicação em regime de <strong>${escHTML(doc.regime)}</strong> na <strong>${escHTML(doc.revista)}</strong> (ISSN: ${escHTML(doc.issn)}), periódico científico multidisciplinar vinculado à <strong>${escHTML(doc.instituicao)}</strong>.`
+        : `Declaramos, para os devidos fins acadêmicos e de comprovação curricular, que <strong>${escHTML(doc.titular)}</strong> atuou como parecerista <em>ad hoc</em> (avaliação duplo-cega) no processo editorial da <strong>${escHTML(doc.revista)}</strong> (ISSN: ${escHTML(doc.issn)}), vinculada à <strong>${escHTML(doc.instituicao)}</strong>, avaliando o manuscrito intitulado <strong>"${escHTML(doc.titulo)}"</strong>.`;
+
+      const assinaturaHTML = doc.assinaturaBase64
+        ? `<img src="${doc.assinaturaBase64}" alt="Assinatura do Editor-Chefe" class="sheet-sig-img">`
+        : '<div style="height:46px;"></div>';
+
+      const qrSVG = gerarQRCodeSVG(doc.urlValidacao || doc.codigo);
+
+      document.getElementById('printable-sheet').innerHTML = `
+        <div class="sheet-header">
+          <div class="sheet-inst">${escHTML(doc.instituicao)}</div>
+          <div class="sheet-journal">REVISTA NEXOSFERA</div>
+          <div class="sheet-sub">Natureza, Economia e Sociedade em debate • ISSN: ${escHTML(doc.issn)} • ${escHTML(doc.regime)}</div>
+        </div>
+
+        <div class="sheet-doc-title">${isCarta ? 'CARTA DE ACEITE' : 'DECLARAÇÃO DE PARECERISTA'}</div>
+
+        <div class="sheet-body">${corpoTexto}</div>
+
+        <div class="sheet-date">Teresina – PI, ${escHTML(doc.dataEmissao)}.</div>
+
+        <div class="sheet-signature">
+          ${assinaturaHTML}
+          <div class="sheet-sig-line">
+            <strong>${escHTML(doc.editorNome)}</strong><br>
+            ${escHTML(doc.editorCargo)}
+          </div>
+        </div>
+
+        <div class="sheet-footer">
+          <div class="sheet-qr" title="Escaneie para validar autenticidade">${qrSVG}</div>
+          <div>
+            <strong>Documento Autenticado Digitalmente</strong><br>
+            <strong>Código de Autenticidade:</strong> ${escHTML(doc.codigo)}<br>
+            <strong>Verificação online:</strong> ${escHTML(doc.urlValidacao)}<br>
+            ${escHTML(doc.endereco)} • ${escHTML(doc.siteOficial)} • ${escHTML(doc.emailOficial)}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('doc-modal').classList.add('show');
+    }
+
+    function fecharModalDocumento() {
+      document.getElementById('doc-modal').classList.remove('show');
+    }
+
+    // =========================================================================
+    // 6. GERADOR DE QR CODE 100% CLIENT-SIDE (ISO/IEC 18004, V1–V10, EC-M)
+    // Zero dependência de API externa ou CDN — sempre nítido em SVG!
+    // =========================================================================
+    const QR_GF_EXP = new Uint8Array(512);
+    const QR_GF_LOG = new Uint8Array(256);
+    (function initGF() {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        QR_GF_EXP[i] = x;
+        QR_GF_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) QR_GF_EXP[i] = QR_GF_EXP[i - 255];
+    })();
+
+    function qrGfMul(a, b) {
+      return (a === 0 || b === 0) ? 0 : QR_GF_EXP[QR_GF_LOG[a] + QR_GF_LOG[b]];
+    }
+
+    function qrRsEncode(data, ecLen) {
+      let poly = [1];
+      for (let i = 0; i < ecLen; i++) {
+        const next = new Array(poly.length + 1).fill(0);
+        const factor = QR_GF_EXP[i];
+        for (let j = 0; j < poly.length; j++) {
+          next[j] ^= poly[j];
+          next[j + 1] ^= qrGfMul(poly[j], factor);
+        }
+        poly = next;
+      }
+      const res = data.concat(new Array(ecLen).fill(0));
+      for (let i = 0; i < data.length; i++) {
+        const coef = res[i];
+        if (coef !== 0) {
+          for (let j = 1; j < poly.length; j++) {
+            res[i + j] ^= qrGfMul(poly[j], coef);
+          }
+        }
+      }
+      return res.slice(data.length);
+    }
+
+    function gerarQRCodeSVG(texto) {
+      // Tabelas oficiais ISO/IEC 18004 para Versões 1 a 10, Correção de Erro Nível M
+      const ALIGN = [
+        [], [], [6, 18], [6, 22], [6, 26], [6, 30],
+        [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]
+      ];
+      const BLOCKS_M = [
+        null,
+        [[1, 16, 10]],
+        [[1, 28, 16]],
+        [[1, 44, 26]],
+        [[2, 32, 18]],
+        [[2, 43, 24]],
+        [[4, 27, 16]],
+        [[4, 31, 18]],
+        [[2, 38, 22], [2, 39, 22]],
+        [[3, 36, 22], [2, 37, 22]],
+        [[4, 43, 26], [1, 44, 26]]
+      ];
+      const FMT_M = [0x5412, 0x5125, 0x5E7C, 0x5B4B, 0x45F9, 0x40CE, 0x4F97, 0x4AA0];
+      const VER_INFO = { 7: 0x07C94, 8: 0x085BC, 9: 0x09A99, 10: 0x0A4D3 };
+
+      const bytes = Array.from(new TextEncoder().encode(String(texto || '')));
+      let ver = 0;
+      for (let v = 1; v <= 10; v++) {
+        const capBytes = BLOCKS_M[v].reduce((s, b) => s + b[0] * b[1], 0);
+        const headerBits = 4 + (v <= 9 ? 8 : 16);
+        if (headerBits + bytes.length * 8 <= capBytes * 8) {
+          ver = v;
+          break;
+        }
+      }
+      if (!ver) return '<svg viewBox="0 0 21 21"></svg>';
+
+      const capBytes = BLOCKS_M[ver].reduce((s, b) => s + b[0] * b[1], 0);
+      const bits = [];
+      const pushBits = (val, len) => {
+        for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+      };
+      pushBits(0b0100, 4); // Modo Byte
+      pushBits(bytes.length, ver <= 9 ? 8 : 16);
+      bytes.forEach(b => pushBits(b, 8));
+      const term = Math.min(4, capBytes * 8 - bits.length);
+      for (let i = 0; i < term; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const dataCw = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let byte = 0;
+        for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+        dataCw.push(byte);
+      }
+      let padFlag = true;
+      while (dataCw.length < capBytes) {
+        dataCw.push(padFlag ? 0xEC : 0x11);
+        padFlag = !padFlag;
+      }
+
+      // Blocos e intercalação Reed-Solomon
+      const dataBlocks = [];
+      const ecBlocks = [];
+      let offset = 0;
+      BLOCKS_M[ver].forEach(([count, dLen, eLen]) => {
+        for (let i = 0; i < count; i++) {
+          const blk = dataCw.slice(offset, offset + dLen);
+          offset += dLen;
+          dataBlocks.push(blk);
+          ecBlocks.push(qrRsEncode(blk, eLen));
+        }
+      });
+
+      const finalCw = [];
+      const maxD = Math.max(...dataBlocks.map(b => b.length));
+      for (let i = 0; i < maxD; i++) {
+        dataBlocks.forEach(b => { if (i < b.length) finalCw.push(b[i]); });
+      }
+      const maxE = ecBlocks[0].length;
+      for (let i = 0; i < maxE; i++) {
+        ecBlocks.forEach(b => finalCw.push(b[i]));
+      }
+
+      const n = 17 + 4 * ver;
+      const mod = Array.from({ length: n }, () => new Uint8Array(n));
+      const isFunc = Array.from({ length: n }, () => new Uint8Array(n));
+
+      const setFunc = (r, c, val) => {
+        if (r >= 0 && r < n && c >= 0 && c < n) {
+          mod[r][c] = val ? 1 : 0;
+          isFunc[r][c] = 1;
+        }
+      };
+
+      // Padrões localizadores + separadores
+      const drawFinder = (r0, c0) => {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const r = r0 + dr, c = c0 + dc;
+            if (r < 0 || r >= n || c < 0 || c >= n) continue;
+            const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const dark = inOuter && (
+              dr === 0 || dr === 6 || dc === 0 || dc === 6 ||
+              (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)
+            );
+            setFunc(r, c, dark);
+          }
+        }
+      };
+      drawFinder(0, 0);
+      drawFinder(0, n - 7);
+      drawFinder(n - 7, 0);
+
+      // Padrões de temporização
+      for (let i = 8; i < n - 8; i++) {
+        setFunc(6, i, i % 2 === 0);
+        setFunc(i, 6, i % 2 === 0);
+      }
+
+      // Padrões de alinhamento
+      const coords = ALIGN[ver];
+      for (let i = 0; i < coords.length; i++) {
+        for (let j = 0; j < coords.length; j++) {
+          const r = coords[i], c = coords[j];
+          if ((r < 9 && c < 9) || (r < 9 && c > n - 9) || (r > n - 9 && c < 9)) continue;
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+              setFunc(r + dr, c + dc, dark);
+            }
+          }
+        }
+      }
+
+      // Reservar áreas de formato e módulo escuro fixo
+      for (let i = 0; i <= 8; i++) {
+        if (i !== 6) {
+          isFunc[8][i] = 1;
+          isFunc[i][8] = 1;
+        }
+      }
+      for (let i = 0; i < 8; i++) isFunc[8][n - 1 - i] = 1;
+      for (let i = 0; i < 7; i++) isFunc[n - 1 - i][8] = 1;
+      setFunc(4 * ver + 9, 8, 1);
+
+      // Informação de versão (V7–V10)
+      if (ver >= 7) {
+        const vb = VER_INFO[ver];
+        for (let i = 0; i < 18; i++) {
+          const bit = (vb >>> i) & 1;
+          const r = Math.floor(i / 3);
+          const c = n - 11 + (i % 3);
+          setFunc(r, c, bit);
+          setFunc(c, r, bit);
+        }
+      }
+
+      // Preenchimento zig-zag dos bits finais
+      let bitIdx = 0;
+      const totalBits = finalCw.length * 8;
+      let dir = -1;
+      for (let col = n - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let i = 0; i < n; i++) {
+          const r = dir === -1 ? (n - 1 - i) : i;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = col - dx;
+            if (!isFunc[r][c]) {
+              let bit = 0;
+              if (bitIdx < totalBits) {
+                bit = (finalCw[bitIdx >> 3] >>> (7 - (bitIdx & 7))) & 1;
+                bitIdx++;
+              }
+              mod[r][c] = bit;
+            }
+          }
+        }
+        dir = -dir;
+      }
+
+      // Avaliação das 8 máscaras oficiais (escolhe a menor penalidade)
+      const maskFn = [
+        (r, c) => (r + c) % 2 === 0,
+        (r, c) => r % 2 === 0,
+        (r, c) => c % 3 === 0,
+        (r, c) => (r + c) % 3 === 0,
+        (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+        (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+        (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+        (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+      ];
+
+      const writeFormat = (grid, m) => {
+        const fb = FMT_M[m];
+        const b = (i) => (fb >>> i) & 1;
+        for (let i = 0; i <= 5; i++) grid[8][i] = b(14 - i);
+        grid[8][7] = b(8);
+        grid[8][8] = b(7);
+        grid[7][8] = b(6);
+        for (let i = 0; i <= 5; i++) grid[5 - i][8] = b(5 - i);
+        for (let i = 0; i < 7; i++) grid[n - 1 - i][8] = b(14 - i);
+        for (let i = 0; i < 8; i++) grid[8][n - 8 + i] = b(7 - i);
+      };
+
+      let bestMask = 0;
+      let bestScore = Infinity;
+      let bestGrid = null;
+
+      for (let m = 0; m < 8; m++) {
+        const g = mod.map((row, r) => row.map((v, c) => (!isFunc[r][c] && maskFn[m](r, c)) ? (v ^ 1) : v));
+        writeFormat(g, m);
+        // Penalidade simplificada (Regra 1 + Regra 2 + Regra 4)
+        let score = 0;
+        let dark = 0;
+        for (let r = 0; r < n; r++) {
+          let runR = 1, runC = 1;
+          for (let c = 0; c < n; c++) {
+            dark += g[r][c];
+            if (c > 0) {
+              if (g[r][c] === g[r][c - 1]) { runR++; if (runR === 5) score += 3; else if (runR > 5) score++; } else runR = 1;
+              if (g[c][r] === g[c - 1][r]) { runC++; if (runC === 5) score += 3; else if (runC > 5) score++; } else runC = 1;
+            }
+            if (r < n - 1 && c < n - 1) {
+              const s = g[r][c] + g[r][c + 1] + g[r + 1][c] + g[r + 1][c + 1];
+              if (s === 0 || s === 4) score += 3;
+            }
+          }
+        }
+        const pct = Math.abs((dark * 100) / (n * n) - 50);
+        score += Math.floor(pct / 5) * 10;
+        if (score < bestScore) {
+          bestScore = score;
+          bestMask = m;
+          bestGrid = g;
+        }
+      }
+
+      const quiet = 4;
+      const total = n + quiet * 2;
+      let path = '';
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (bestGrid[r][c]) {
+            path += `M${c + quiet},${r + quiet}h1v1h-1z`;
+          }
+        }
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#FFFFFF"/><path d="${path}" fill="#0F172A"/></svg>`;
+    }
+  </script>
+</body>
+</html>
